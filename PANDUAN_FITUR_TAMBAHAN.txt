@@ -1,0 +1,18 @@
+PANDUAN FITUR TAMBAHAN DEVKYYY STORE
+
+1. DASHBOARD STATISTIK ADMIN
+Buka Akun dengan akun admin. Dashboard menampilkan jumlah pesanan, pesanan menunggu pembayaran, pesanan selesai, omzet terverifikasi, dan jumlah produk. Omzet dihitung dari pesanan berstatus paid, processing, atau completed.
+
+2. VOUCHER DISKON
+Admin dashboard > Voucher diskon. Isi kode, jenis diskon (persentase atau nominal Rupiah), nilai, dan tanggal akhir opsional. Tekan Buat voucher. Customer memasukkan kode di keranjang lalu menekan Pakai.
+Voucher disimpan pada koleksi Firestore `vouchers`. Firestore Rules pada arsip ini mengizinkan pembacaan voucher dan hanya admin yang dapat membuat/mengubah/menghapus voucher.
+CATATAN: pemeriksaan voucher dan perhitungan total pada versi ini dilakukan di browser. Untuk toko produksi, nominal dan voucher perlu divalidasi ulang di backend sebelum membuat invoice Kipay agar tidak bisa dimanipulasi lewat browser.
+
+3. TAWK.TO
+Buat akun di https://www.tawk.to/ lalu tambahkan website. Dari Dashboard Tawk.to, salin Property ID dan Widget ID. Buka index.html, cari `tawkto-config`, lalu ganti `ISI_PROPERTY_ID_TAWKTO` dan `ISI_WIDGET_ID_TAWKTO` pada atribut data-property-id dan data-widget-id. Setelah deploy, widget chat akan muncul.
+
+4. FOOTER TIKTOK DAN WHATSAPP
+WhatsApp footer sudah mengarah ke nomor admin 6283153748409. Link TikTok sementara mengarah ke halaman utama TikTok. Ganti `https://www.tiktok.com/` pada bagian footer di index.html dengan URL profil TikTok toko yang benar.
+
+5. DEPLOY
+Upload seluruh isi arsip terbaru ke Netlify. Tidak perlu Firebase Storage. Jika Firestore Rules project berbeda dari arsip ini, tambahkan aturan koleksi /vouchers yang disertakan pada firestore.rules.

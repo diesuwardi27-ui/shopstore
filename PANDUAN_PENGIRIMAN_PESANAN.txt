@@ -1,0 +1,33 @@
+PANDUAN PENGIRIMAN PESANAN DEVKYYY STORE (TANPA FIREBASE STORAGE)
+
+FITUR
+- Admin mengisi link login, username, password sementara, detail hasil/instruksi, link download MediaFire, catatan, dan status pengerjaan.
+- Tidak ada upload file langsung dari website. File script diunggah sendiri ke MediaFire, lalu link-nya ditempel ke formulir admin.
+- Data pesanan dan link disimpan di Firestore. Firebase Storage tidak digunakan dan tidak perlu diaktifkan.
+- Customer melihat hasil di Akun > Pesanan Saya setelah admin mengirim dan menandai pengerjaan Selesai.
+
+CARA ADMIN MENGIRIM
+1. Upload script ke akun MediaFire milik admin, lalu salin link berbagi/download.
+2. Login ke website menggunakan akun admin.
+3. Buka Admin dashboard > Daftar pesanan.
+4. Pastikan pembayaran sudah diverifikasi. Ubah status pembayaran menjadi paid jika sudah benar-benar diterima.
+5. Isi link login, username, password sementara, dan/atau detail hasil jasa.
+6. Untuk produk script, tempel link MediaFire pada kolom Link download script (MediaFire).
+7. Pilih Status pengerjaan = Selesai, lalu tekan Simpan & Kirim ke Customer.
+
+CARA CUSTOMER MENERIMA
+1. Customer login dengan akun yang dipakai saat checkout.
+2. Klik tombol Akun di header, lalu buka Pesanan Saya.
+3. Customer melihat detail akun/instruksi dan link download untuk pesanan terkait.
+
+CATATAN KEAMANAN
+- Gunakan password sementara yang unik. Minta customer menggantinya setelah login.
+- Link MediaFire dapat diteruskan oleh penerima; bagikan hanya untuk pesanan yang berhak menerimanya.
+- Kredensial dan link disimpan sebagai data pesanan Firestore. Pastikan Firestore Rules membatasi akses hanya kepada pemilik pesanan dan admin.
+- Status pembayaran pada versi ini masih perlu diverifikasi admin; webhook Kipay belum otomatis mengubah status paid di Firestore.
+- Pembuatan akun Pterodactyl otomatis melalui API belum disambungkan. Admin memasukkan kredensial hasil pembuatan akun secara manual.
+
+DEPLOY
+1. Tidak perlu mengaktifkan Firebase Storage dan tidak perlu memasang storage.rules.
+2. Pertahankan Firestore Rules yang sudah digunakan website.
+3. Deploy ulang seluruh isi arsip ini ke Netlify.
